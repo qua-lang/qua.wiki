@@ -11,7 +11,7 @@ Design at a glance:
 * Preemption: Qua threads are preemptive, so untrusted code cannot hog the CPU.
 * Thread-local storage: Every thread has a dictionary of thread-specific dynamic variables.
 * Object-oriented: Every Qua value is an object and instance of a class. There will probably be only single inheritance, or maybe some multiple inheritance mechanism with manual conflict resolution.
-* Generic functions: In addition to normal functions, which don't do any virtual method dispatch, Qua has generic functions that dispatch on their first argument.  Methods can be added to any type, including built-in ones.
+* Virtual functions: In addition to normal functions, which don't do any method dispatch, Qua has virtual functions that dispatch on their first argument.  Methods can be added to any type, including built-in ones.
 * Typeful: While Qua doesn't do static type-checking, we usually declare the argument and result types of functions. These are then dynamically checked at runtime, unless turned off (i.e. "production mode").
 * Structurally typed: It doesn't doesn't matter what classes an object inherits from, only what methods it has.
 * Generics: A list object knows the type of its elements, e.g. list of string.
