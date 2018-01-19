@@ -15,8 +15,7 @@ Design at a glance:
 * Typeful: While Qua doesn't do static type-checking, we usually declare the argument and result types of functions. These are then dynamically checked at runtime, unless turned off (i.e. "production mode").
 * Structurally typed: It doesn't doesn't matter what classes an object inherits from, only what methods it has.
 * Generic types: A list object knows the type of its elements, e.g. list of string.
-* Collections framework: Qua has a small collections framework with at least linked list, hash map, tree. 
-The required hashing, equality, and ordering methods are automatically implemented for every type.
+* Collections framework: Qua has a small collections framework with at least linked list, hash map, tree.
 * Preparsed: Qua modules can be translated to Go source code for inclusion in a Go project/build, thereby reusing the optimized Go parser, and not having to do any custom Lisp parsing. (Basically, a Qua expression like (foo bar) gets translated to a Go expression like l(s("foo"),s("bar"))).
 * Ultralight: The whole implementation fits into less than 2000 LOC.
 
