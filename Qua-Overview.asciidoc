@@ -17,6 +17,7 @@ Design at a glance:
 * Generic types: A list object knows the type of its elements, e.g. list of string.
 * Collections framework: Qua has a small collections framework with at least linked list, hash map, tree.
 * Preparsed: Qua modules can be translated to Go source code for inclusion in a Go project/build, thereby reusing the optimized Go parser, and not having to do any custom Lisp parsing. (Basically, a Qua expression like (foo bar) gets translated to a Go expression like l(s("foo"),s("bar"))).
+* Simple: The whole implementation fits into less than 2000 LOC.
 
 Roadmap: The goal is to have an alpha version sometime in 2018.
 
