@@ -1,6 +1,6 @@
 Qua is a new Lisp I'm building for browser-based applications.
 
-Qua is written in Go, and can therefore reuse the heavy lifting done by GopherJS for bringing goroutines to the browser.  This means Qua apps can break out of the horrible mess that is asynchronous programming, and use normal blocking calls for all browser APIs. It should also be easy to use existing Go libraries from Lisp.
+Qua is written in Go, and can therefore reuse the heavy lifting done by GopherJS for bringing goroutines to the browser.  This means Qua apps can break out of the horrible mess that is asynchronous programming, and use normal blocking calls for all browser APIs. It should also be easy to use existing Go libraries from Qua.
 
 Design at a glance:
 
