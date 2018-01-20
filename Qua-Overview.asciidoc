@@ -5,7 +5,7 @@ Qua is written in Go, and can therefore reuse the heavy lifting done by GopherJS
 Design at a glance:
 
 * Interpreted: Qua is interpreter-only, with no plans for ever adding compilation. Once you fully commit to that route, you can do a lot of nice things in your language that you otherwise couldn't (insert grimacing Haskeller).
-* Fexprs: Qua is a dialect of the Kernel programming language, that has repopularized the fexpr, an almost forgotten and frequently disparaged language construct with lots of power for metaprogramming.  In a nutshell, a fexpr is similar to a function, but it doesn't receive the values of its arguments (call-by-value), but rather the actual source code of its arguments (call-by-text). This gives similar power as hygienic macros to the language.
+* Fexprs: Qua is a dialect of the Kernel programming language, that has repopularized the fexpr, an almost forgotten and frequently disparaged language construct with lots of power for metaprogramming.  In a nutshell, a fexpr is similar to a function, but it doesn't receive the values of its arguments (call-by-value), but rather the actual source code of its arguments (call-by-text) and the lexical environment in which it is called. This gives similar power as hygienic macros to the language.
 * Capability-secure: There is no ambient authority, so unless you give functions for manipulating e.g. an IndexedDB database to a module, it cannot access it.
 * Simple control flow: Qua has straightforward TRY/CATCH/FINALLY and IF/SWITCH/FOR/WHILE/... expressions. I might add restartable exceptions if I can figure out a good way to integrate it with Go control flow.
 * Preemption: Qua threads are preemptively scheduled, so untrusted code cannot hog the CPU.
