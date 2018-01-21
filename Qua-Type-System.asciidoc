@@ -106,7 +106,7 @@ We can also define `add-button-and-draw-components`, that adds a button to a set
   (draw-all components))
 ....
 
-Note that we can call `add-button-and-draw-components` both on a homogenous `(Set ui:Button)` as well as a heterogenous `(Set ui:Component)`.  This works because both types are subtypes of `(Set (io ui:Button ui:Component))`, i.e. a set input which we can add buttons, and out of which we can take components.
+Note that we can call `add-button-and-draw-components` both on a homogenous `(Set ui:Button)` as well as a heterogenous `(Set ui:Component)`.  This works because both types are subtypes of `(Set (io ui:Button ui:Component))`, i.e. a set to which we can add buttons, and out of which we can take components.
 
 [source,lisp]
 ....
