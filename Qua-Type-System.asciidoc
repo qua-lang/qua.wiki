@@ -55,27 +55,27 @@ The type of `buttons` is `(Set ui:Button)`, i.e. a `Set` containing `ui:Button` 
 
 ## Variance
 
-What if we want to define a function `ui:draw-all` that takes a `(Set ui:Component)` and calls `ui:draw-component` on all elements of the set, and call this function on `buttons`?
+What if we want to define a function `draw-all` that takes a `(Set ui:Component)` and calls `ui:draw-component` on all elements of the set, and call this function on `buttons`?
 
 This will not work, because `buttons` is a `(Set ui:Button)` which is not a subtype of `(Set ui:Component)`:
 
 [source,lisp]
 ....
-(defun ui:draw-all ((components (Set ui:Component)) (cnv ui:Canvas) (x Num) (y Num))
+(defun draw-all ((components (Set ui:Component)) (cnv ui:Canvas) (x Num) (y Num))
   (for-each components ui:draw-component))
 ;; Type error: (Set ui:Button) is not a subtype of (Set ui:Component)
-(ui:draw-all buttons)
+(draw-all buttons)
 ....
 
-But, taking an idea from Stephen Dolan's link:https://www.cl.cam.ac.uk/~sd601/thesis.pdf[Algebraic Subtyping] (Section 9.1.1), we can declare `ui:draw-all` as taking a `(Set (out ui:Component))`.
+But, taking an idea from Stephen Dolan's link:https://www.cl.cam.ac.uk/~sd601/thesis.pdf[Algebraic Subtyping] (Section 9.1.1), we can declare `draw-all` as taking a `(Set (out ui:Component))`.
 
 [source,lisp]
 ....
-(defun ui:draw-all ((components (Set (out ui:Component))) (cnv ui:Canvas) (x Num) (y Num))
+(defun draw-all ((components (Set (out ui:Component))) (cnv ui:Canvas) (x Num) (y Num))
   (for-each components ui:draw-component))
 ;; Works, because (Set ui:Button) is a subtype of (Set (out ui:Component)),
-;; i.e. a set out of which you can take ui:Components.
-(ui:draw-all buttons)
+;; i.e. a set out of which we can take `ui:Component`s.
+(draw-all buttons)
 ....
 
 `out` is one of Qua's _type modifiers_, which we can use in the following ways:
@@ -88,3 +88,34 @@ But, taking an idea from Stephen Dolan's link:https://www.cl.cam.ac.uk/~sd601/th
 |`(io X)`|Same as `(io X X)`.
 |`(io X Y)`|Add `X` objects and get `X` objects.
 |===
+
+For example, we can define `add-button`, a function that adds a button to a set, as taking `(Set (in ui:Button))` as input, i.e. a set to which we can add `ui:Button`s.
+
+[source,lisp]
+....
+(defun add-button ((buttons (Set (in ui:Button))) (label String))
+  (add buttons (ui:make-button label)))
+....
+
+We can also define `add-button-and-draw-components`, that adds a button to a set of components, and then draws all of them:
+
+[source,lisp]
+....
+(defun add-button-and-draw-components ((components (Set (io ui:Button ui:Component))))
+  (add-button components "Dunno")
+  (draw-all components))
+....
+
+Note that we can call `add-button-and-draw-components` both on a homogenous `(Set ui:Button)` as well as a heterogenous `(Set ui:Component)`:
+
+[source,lisp]
+....
+;; Works!
+(add-button-and-read-components buttons)
+;; Also works!
+(defvar components (make (Set ui:Component)))
+(add components (ui:make-button "Eject L"))
+(add components (ui:make-button "Eject R"))
+(add components (ui:make-checkbox "Super Pursuit Mode"))
+(add-button-and-read-components components)
+....
