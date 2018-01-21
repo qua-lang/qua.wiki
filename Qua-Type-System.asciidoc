@@ -22,8 +22,6 @@ However, it does define a _generic function_, `ui:draw-component`, for which con
 
 [source,lisp]
 ....
-;; Note that using ui:Component as superclass serves mainly as documentation,
-;; since it doesn't define any methods and Qua has structural, not nominal, typing.
 (defclass ui:Button (ui:Component)
   (label String))
 (defmethod ui:draw-component ((self ui:Button) (cnv ui:Canvas) (x Num) (y Num))
