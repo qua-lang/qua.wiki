@@ -42,4 +42,13 @@ We can create new buttons and draw them:
 
 Compound objects, such as collections, are _generic classes_ that have _type parameters_ that describe the types of their elements.
 
-(defclass (Set x))
+For example, we might create a hash set containing buttons:
+
+[source,lisp]
+....
+(defvar buttonset (make (Hash-Set ui:Button)))
+(add buttonset (ui:make-button "OK"))
+(add buttonset (ui:make-button "Cancel"))
+....
+
+The type of `buttonset` is `(Hash-Set ui:Button)`, i.e. a `Hash-Set` containing `ui:Button` objects.
