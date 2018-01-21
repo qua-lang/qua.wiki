@@ -61,9 +61,19 @@ This will not work, because `buttonset` is a `(Set ui:Button)` which is not a su
 
 [source,lisp]
 ....
-;; Doesn't work!
-(defun draw-all ((components (Set ui:Component)) (cnv ui:Canvas) (x Num) (y Num))
+(defun ui:draw-all ((components (Set ui:Component)) (cnv ui:Canvas) (x Num) (y Num))
   (for-each components ui:draw-component))
+;; Type error: (Set ui:Button) is not a subtype of (Set ui:Component)
 (draw-all buttonset)
 ....
 
+But, taking an idea from Stephen Dolan's Algebraic Subtyping, we can declare `ui:draw-all` as taking a `(Set (out ui:Component))`.
+
+[source,lisp]
+....
+(defun ui:draw-all ((components (Set (out ui:Component))) (cnv ui:Canvas) (x Num) (y Num))
+  (for-each components ui:draw-component))
+;; Works, because (Set ui:Button) is a subtype of (Set (out ui:Component)),
+;; i.e. a Set out of which you can take ui:Components.
+(draw-all buttonset)
+....
