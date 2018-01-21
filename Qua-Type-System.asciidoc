@@ -74,6 +74,6 @@ But, taking an idea from Stephen Dolan's Algebraic Subtyping, we can declare `ui
 (defun ui:draw-all ((components (Set (out ui:Component))) (cnv ui:Canvas) (x Num) (y Num))
   (for-each components ui:draw-component))
 ;; Works, because (Set ui:Button) is a subtype of (Set (out ui:Component)),
-;; i.e. a Set out of which you can take ui:Components.
+;; i.e. a set out of which you can take ui:Components.
 (ui:draw-all buttons)
 ....
