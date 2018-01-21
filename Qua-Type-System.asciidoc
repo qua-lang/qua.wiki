@@ -80,11 +80,11 @@ But, taking an idea from Stephen Dolan's Algebraic Subtyping, we can declare `ui
 
 `out` is one of Qua's _type modifiers_, which we can use in the following ways:
 
-|===
 [options="header"]
+|===
 |Type modifiers|Meaning
 |`(in X)`|Add `X` objects.
 |`(out X)`|Get `X` objects.
-|`(io X)`|Same as `(io X X)`
+|`(io X)`|Same as `(io X X)`.
 |`(io X Y)`|Add `X` objects and get `X` objects.
 |===
