@@ -74,7 +74,7 @@ But, taking an idea from Stephen Dolan's link:https://www.cl.cam.ac.uk/~sd601/th
 (defun draw-all ((components (Set (out ui:Component))) (cnv ui:Canvas) (x Num) (y Num))
   (for-each components ui:draw-component))
 ;; Works, because (Set ui:Button) is a subtype of (Set (out ui:Component)),
-;; i.e. a set out of which we can take `ui:Component`s.
+;; i.e. a set out of which we can take components.
 (draw-all buttons)
 ....
 
@@ -89,7 +89,7 @@ But, taking an idea from Stephen Dolan's link:https://www.cl.cam.ac.uk/~sd601/th
 |`(io X Y)`|Add `X` objects and get `X` objects.
 |===
 
-For example, we can define `add-button`, a function that adds a button to a set, as taking `(Set (in ui:Button))` as input, i.e. a set to which we can add `ui:Button`s.
+For example, we can define `add-button`, a function that adds a button to a set, as taking `(Set (in ui:Button))` as input, i.e. a set to which we can add buttons.
 
 [source,lisp]
 ....
@@ -97,7 +97,7 @@ For example, we can define `add-button`, a function that adds a button to a set,
   (add buttons (ui:make-button label)))
 ....
 
-We can also define `add-button-and-draw-components`, that adds a button to a set of components, and then draws all of them:
+We can also define `add-button-and-draw-components`, that adds a button to a set of components, and then draws all of them. 
 
 [source,lisp]
 ....
@@ -106,7 +106,7 @@ We can also define `add-button-and-draw-components`, that adds a button to a set
   (draw-all components))
 ....
 
-Note that we can call `add-button-and-draw-components` both on a homogenous `(Set ui:Button)` as well as a heterogenous `(Set ui:Component)`:
+Note that we can call `add-button-and-draw-components` both on a homogenous `(Set ui:Button)` as well as a heterogenous `(Set ui:Component)`.  This works because both types are subtypes of `(Set (io ui:Button ui:Component))`, i.e. a set input which we can add buttons, and out of which we can take components.
 
 [source,lisp]
 ....
