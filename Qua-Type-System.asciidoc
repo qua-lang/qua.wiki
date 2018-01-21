@@ -67,7 +67,7 @@ This will not work, because `buttons` is a `(Set ui:Button)` which is not a subt
 (ui:draw-all buttons)
 ....
 
-But, taking an idea from Stephen Dolan's Algebraic Subtyping, we can declare `ui:draw-all` as taking a `(Set (out ui:Component))`.
+But, taking an idea from Stephen Dolan's link:https://www.cl.cam.ac.uk/~sd601/thesis.pdf[Algebraic Subtyping] (Section 9.1.1), we can declare `ui:draw-all` as taking a `(Set (out ui:Component))`.
 
 [source,lisp]
 ....
