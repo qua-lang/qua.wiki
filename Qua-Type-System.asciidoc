@@ -53,7 +53,7 @@ For example, we might create a set containing buttons:
 
 The type of `buttons` is `(Set ui:Button)`, i.e. a `Set` containing `ui:Button` objects.
 
-## Variance
+## Variance and type modifiers
 
 What if we want to define a function `draw-all` that takes a `(Set ui:Component)` and calls `ui:draw-component` on all elements of the set, and call this function on `buttons`?
 
