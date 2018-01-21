@@ -42,29 +42,29 @@ We can create new buttons and draw them:
 
 Compound objects, such as collections, are _generic classes_ that have _type parameters_ that describe the types of their elements.
 
-For example, we might create a hash set containing buttons:
+For example, we might create a set containing buttons:
 
 [source,lisp]
 ....
-(defvar buttonset (make (Set ui:Button)))
-(add buttonset (ui:make-button "OK"))
-(add buttonset (ui:make-button "Cancel"))
+(defvar buttons (make (Set ui:Button)))
+(add buttons (ui:make-button "OK"))
+(add buttons (ui:make-button "Cancel"))
 ....
 
-The type of `buttonset` is `(Set ui:Button)`, i.e. a `Set` containing `ui:Button` objects.
+The type of `buttons` is `(Set ui:Button)`, i.e. a `Set` containing `ui:Button` objects.
 
 ## Variance
 
-What if we want to define a function `ui:draw-all` that takes a `(Set ui:Component)` and calls `ui:draw-component` on all elements of the set, and call this function on `buttonset`?
+What if we want to define a function `ui:draw-all` that takes a `(Set ui:Component)` and calls `ui:draw-component` on all elements of the set, and call this function on `buttons`?
 
-This will not work, because `buttonset` is a `(Set ui:Button)` which is not a subtype of `(Set ui:Component)`:
+This will not work, because `buttons` is a `(Set ui:Button)` which is not a subtype of `(Set ui:Component)`:
 
 [source,lisp]
 ....
 (defun ui:draw-all ((components (Set ui:Component)) (cnv ui:Canvas) (x Num) (y Num))
   (for-each components ui:draw-component))
 ;; Type error: (Set ui:Button) is not a subtype of (Set ui:Component)
-(ui:draw-all buttonset)
+(ui:draw-all buttons)
 ....
 
 But, taking an idea from Stephen Dolan's Algebraic Subtyping, we can declare `ui:draw-all` as taking a `(Set (out ui:Component))`.
@@ -75,5 +75,5 @@ But, taking an idea from Stephen Dolan's Algebraic Subtyping, we can declare `ui
   (for-each components ui:draw-component))
 ;; Works, because (Set ui:Button) is a subtype of (Set (out ui:Component)),
 ;; i.e. a Set out of which you can take ui:Components.
-(ui:draw-all buttonset)
+(ui:draw-all buttons)
 ....
