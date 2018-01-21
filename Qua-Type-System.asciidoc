@@ -23,7 +23,23 @@ However, it does define a _generic function_, `ui:draw-component`, for which con
 [source,lisp]
 ....
 (defclass ui:Button (ui:Component)
-  ((label String)))
+  ((label Str)))
 (defmethod ui:draw-component ((self ui:Button) (cnv ui:Canvas) (x Num) (y Num))
-  (ui:draw-boxed-string cnv (label-of self) x y)
+  (ui:draw-boxed-string (label-of self) cnv x y)
 ....
+
+We can create new buttons and draw them:
+
+[source,lisp]
+....
+(defun ui:make-button ((label Str)) -> ui:Button
+  (make ui:Button :label "Hello world!"))
+(defvar button-1 (ui:make-button "Hello world!"))
+(ui:draw-component button-1 (get-canvas) 0 0)
+....
+
+## Generic classes
+
+Compound objects, such as collections, are _generic classes_ that have _type parameters_ that describe the types of their elements.
+
+(defclass (Set x))
