@@ -55,7 +55,7 @@ The type of `buttonset` is `(Set ui:Button)`, i.e. a `Set` containing `ui:Button
 
 ## Variance
 
-What if we want to define a function `ui:draw-all` that takes a `(Set ui:Component)` and calls `ui:draw-component` on all of them, and call this function on `buttonset`?
+What if we want to define a function `ui:draw-all` that takes a `(Set ui:Component)` and calls `ui:draw-component` on all elements of the set, and call this function on `buttonset`?
 
 This will not work, because `buttonset` is a `(Set ui:Button)` which is not a subtype of `(Set ui:Component)`:
 
