@@ -46,9 +46,24 @@ For example, we might create a hash set containing buttons:
 
 [source,lisp]
 ....
-(defvar buttonset (make (Hash-Set ui:Button)))
+(defvar buttonset (make (Set ui:Button)))
 (add buttonset (ui:make-button "OK"))
 (add buttonset (ui:make-button "Cancel"))
 ....
 
-The type of `buttonset` is `(Hash-Set ui:Button)`, i.e. a `Hash-Set` containing `ui:Button` objects.
+The type of `buttonset` is `(Set ui:Button)`, i.e. a `Set` containing `ui:Button` objects.
+
+## Variance
+
+What if we want to define a function `ui:draw-all` that takes a `(Set ui:Component)` and calls `ui:draw-component` on all of them, and call this function on `buttonset`?
+
+This will not work, because `buttonset` is a `(Set ui:Button)` which is not a subtype of `(Set ui:Component)`:
+
+[source,lisp]
+....
+;; Doesn't work!
+(defun draw-all ((components (Set ui:Component)) (cnv ui:Canvas) (x Num) (y Num))
+  (for-each components ui:draw-component))
+(draw-all buttonset)
+....
+
