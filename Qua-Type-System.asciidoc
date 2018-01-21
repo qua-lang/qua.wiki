@@ -111,11 +111,11 @@ Note that we can call `add-button-and-draw-components` both on a homogenous `(Se
 [source,lisp]
 ....
 ;; Works!
-(add-button-and-read-components buttons)
+(add-button-and-draw-components buttons)
 ;; Also works!
 (defvar components (make (Set ui:Component)))
 (add components (ui:make-button "Eject L"))
 (add components (ui:make-button "Eject R"))
 (add components (ui:make-checkbox "Super Pursuit Mode"))
-(add-button-and-read-components components)
+(add-button-and-draw-components components)
 ....
