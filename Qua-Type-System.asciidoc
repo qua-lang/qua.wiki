@@ -78,7 +78,7 @@ But, taking an idea from Stephen Dolan's link:https://www.cl.cam.ac.uk/~sd601/th
 
 [options="header"]
 |===
-|Type modifiers|Meaning
+|Type modifier|Meaning
 |`(in X)`|Add `X` objects.
 |`(out X)`|Get `X` objects.
 |`(io X)`|Same as `(io X X)`.
