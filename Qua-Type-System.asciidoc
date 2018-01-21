@@ -1,7 +1,3 @@
-# Objects
-
-Every value in Qua is an object and instance of a class.
-
 # Classes
 
 A class describes a set of related objects.
