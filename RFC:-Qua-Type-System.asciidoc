@@ -1,0 +1,31 @@
+# Objects
+
+Every value in Qua is an object and instance of a class.
+
+# Classes
+
+A class describes a set of related objects.
+
+Let's look at some example classes from a fictional `ui` library.
+
+`ui:Component` is an _abstract class_, that means it defines neither member variables nor method implementations.
+
+However, it does define a _generic function_, `ui:draw-component`, for which concrete subclasses will provide implementations.
+
+[source,lisp]
+....
+(defclass ui:Component)
+(defgeneric ui:draw-component ((self ui:Component) (cnv ui:Canvas) (x Num) (y Num)))
+....
+
+`ui:Button` is one implementation of `ui:Component` that has a `label` member variable and draws as a string with a box around it.
+
+[source,lisp]
+....
+;; Note that using ui:Component as superclass serves mainly as documentation,
+;; since it doesn't define any methods and Qua has structural, not nominal, typing.
+(defclass ui:Button (ui:Component)
+  (label String))
+(defmethod ui:draw-component ((self ui:Button) (cnv ui:Canvas) (x Num) (y Num))
+  (ui:draw-boxed-string cnv (label-of self) x y)
+....
