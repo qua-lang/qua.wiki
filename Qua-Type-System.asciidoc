@@ -82,7 +82,7 @@ But, taking an idea from Stephen Dolan's link:https://www.cl.cam.ac.uk/~sd601/th
 |`(in X)`|Add `X` objects.
 |`(out X)`|Get `X` objects.
 |`(io X)`|Same as `(io X X)`.
-|`(io X Y)`|Add `X` objects and get `X` objects.
+|`(io X Y)`|Add `X` objects and get `Y` objects.
 |===
 
 For example, we can define `add-button`, a function that adds a button to a set, as taking `(Set (in ui:Button))` as input, i.e. a set to which we can add buttons.
