@@ -29,7 +29,7 @@ We can create new buttons and draw them:
 [source,lisp]
 ....
 (defun ui:make-button ((label Str)) -> ui:Button
-  (make ui:Button (label "Hello world!")))
+  (make ui:Button :label label)))
 (defvar button-1 (ui:make-button "Hello world!"))
 (ui:draw-component button-1 (get-canvas) 0 0)
 ....
